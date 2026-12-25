@@ -27,7 +27,7 @@ Format: fajl – broj linije koda – zapažanje
 - Calculator.java – 1 – Klase nisu smeštene u paket (koristi se podrazumevani paket), što otežava ponovnu upotrebu i organizaciju koda.
 - Calculator.java – 4 – Klasa sadrži samo statičke članove, a nema privatni konstruktor, pa se može bespotrebno instancirati. Nema ni dokumentacionih (Javadoc) komentara.
 - Calculator.java – 6 – Statičko promenljivo polje `finalResult` služi kao globalno stanje za vraćanje rezultata iz metode `Calculate`. Nije bezbedno pri istovremenom korišćenju iz više niti, a vidljivost nije ograničena na `private`.
-- Calculator.java – 6 – Tip `float` ima malu preciznost (oko 7 značajnih cifara), pa rezultati mogu biti netačni (npr. `0.1+0.2`). Primereniji je `double` ili `BigDecimal`.
+- Calculator.java – 6 – Tip `float` ima malu preciznost (oko 7 značajnih cifara), pa rezultati mogu biti netačni (npr. `1.1+2.2` daje `3.3000002`). Primereniji je `double` ili `BigDecimal`.
 - Calculator.java – 10–13 – Konstante nemaju modifikator pristupa (package-private), dok je metoda iste klase `public`; nedosledna vidljivost.
 - Calculator.java – 18 – Naziv metode `ToString` krši Java konvenciju (camelCase) i lako se meša sa `Object.toString()`.
 - Calculator.java – 19 – Spajanje znakova pomoću `"" + ...`. Redosled znakova je bitan jer se rezultat koristi u regularnom izrazu na liniji 37: da znak `-` nije poslednji, bio bi protumačen kao opseg. Ta zavisnost nije dokumentovana.
@@ -35,7 +35,7 @@ Format: fajl – broj linije koda – zapažanje
 - Calculator.java – 28 – Nema provere ulaza: `null` izaziva `NullPointerException`.
 - Calculator.java – 32 – `expression.charAt(0)` nad praznim stringom baca `StringIndexOutOfBoundsException`. Program se ruši ako korisnik samo pritisne Enter.
 - Calculator.java – 34 – Menja se vrednost ulaznog parametra `expression`. Izraz `0 + expression` oslanja se na implicitno spajanje celog broja i stringa; čitljivije je `"0" + expression`.
-- Calculator.java – 37 – Deljenjem izraza po operatorima ne mogu se obraditi negativni operandi: izraz `5*-3` vraća `ERROR`. Zagrade i razmaci unutar izraza takođe nisu podržani.
+- Calculator.java – 37 – Deljenjem izraza po operatorima ne mogu se obraditi negativni operandi: izraz `5*-3` vraća `ERROR`. Zagrade takođe nisu podržane.
 - Calculator.java – 41 – Uslov petlje `i < expression.length() - 1` preskače poslednji znak. Zbog toga se operator na kraju izraza ignoriše, pa neispravan izraz `5+` vraća `5.0` umesto greške.
 - Calculator.java – 42–45 – Ista četiri poređenja ponavljaju se umesto jedne provere (npr. `Operations.ToString().indexOf(c)`); sličan uslov postoji i na linijama 32–33.
 - Calculator.java – 46 – Operacije se čuvaju kao `String`, iako su pojedinačni znakovi; prikladniji je `Character` ili `enum`.
